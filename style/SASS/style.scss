@@ -1,12 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-*{
-    box-sizing: border-box;
-    font-family: "Inter", sans-serif;
+
+$margin-20: 20px;
+
+@mixin flex-column{
+    display: flex;
+    flex-direction: column;
 }
 
 .links{
-   display: flex;
-   flex-direction: column;
+   @include flex-column;
    gap: 16px;
    width: 100%;
 
@@ -32,14 +34,13 @@
     align-items: center;
     justify-content: center;
     height: 100vh;
-
+    font-family: "Inter", sans-serif;
 }
 .card{
     background-color: hsl(0, 0%, 12%);
     border-radius: 10px;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     align-items: center;
     padding: 24px;
     
@@ -53,12 +54,16 @@
 .name{
     color:hsl(0, 0%, 100%);
     font-weight: 700;
+    margin-top: 16px;
 }
 .location{
     color: hsl(75, 94%, 57%);
     font-weight: 600;
+    margin-bottom: $margin-20;
+    margin-top: 8px;
 }
 .bio{
     color: hsl(0, 0%, 100%);
     font-weight: 400;
+    margin-bottom: $margin-20;
 }
